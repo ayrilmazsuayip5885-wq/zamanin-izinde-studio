@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zamanın İzinde Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#111a2c;border-bottom:1px solid #26334b}
+h1{margin:0;color:#70b7ff;font-size:24px}
+main{max-width:700px;margin:auto;padding:20px}
+.panel{background:#141d30;padding:20px;border-radius:15px;margin-bottom:18px}
+label{display:block;margin:15px 0 8px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #34435e;border-radius:9px;background:#0b1323;color:white}
+textarea{min-height:110px}
+button{background:#287be8;color:white;border:0;padding:14px;border-radius:9px;font-weight:bold;width:100%;margin-top:15px}
+#preview{width:100%;aspect-ratio:9/16;background:#050912;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#8fa8ca;text-align:center}
+small{color:#9aacc8}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 Zamanın İzinde Studio</h1>
+<small>Ücretsiz video hazırlama merkezi</small>
+</header>
+<main>
+<div class="panel">
+<h2>Yeni video oluştur</h2>
+<label>Video başlığı</label>
+<input id="title" placeholder="Video başlığını yaz">
+<label>Video senaryosu</label>
+<textarea id="script" placeholder="Videoda anlatılacak metni yaz..."></textarea>
+<label>Video süresi</label>
+<select id="duration">
+<option>30 saniye</option>
+</select>
+<label>Video formatı</label>
+<select>
+<option>9:16 - TikTok / Shorts / Reels</option>
+</select>
+<button onclick="prepare()">Video projesini hazırla</button>
+</div>
+<div class="panel">
+<h2>Video önizleme</h2>
+<div id="preview">Henüz video hazırlanmadı</div>
+<p id="status"><small>Senaryonu girerek başlayabilirsin.</small></p>
+<button onclick="downloadText()">Senaryoyu indir</button>
+</div>
+</main>
+<script>
+function prepare(){
+const title=document.getElementById('title').value;
+const script=document.getElementById('script').value;
+if(!title||!script){alert('Başlık ve senaryo yazmalısın.');return;}
+document.getElementById('preview').innerHTML=
+'<div><h2>'+escapeHTML(title)+'</h2><p>Video senaryosu hazır</p></div>';
+document.getElementById('status').textContent=
+'Proje hazırlandı. Video görüntüsü henüz üretilmedi.';
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function downloadText(){
+const text='Başlık: '+document.getElementById('title').value+
+'\n\nSenaryo:\n'+document.getElementById('script').value;
+const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+a.download='video-senaryosu.txt';a.click();
+URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
