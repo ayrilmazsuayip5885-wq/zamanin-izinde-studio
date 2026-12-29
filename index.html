@@ -8,6 +8,57 @@
 <title>Zamanın İzinde Studio PRO</title>
 <style>
 *{box-sizing:border-box}
+<div id="dialogueStudio" style="background:#172033;color:white;padding:16px;border-radius:14px;margin:20px 0;font-family:Arial">
+  <h2>🎙️ İki Kişili Seslendirme</h2>
+  <p>1. Anlatıcı</p>
+  <textarea id="voice1" style="width:100%;height:65px">İnsanlık tarihini değiştiren olayları hiç düşündün mü?</textarea>
+  <p>2. Karakter</p>
+  <textarea id="voice2" style="width:100%;height:65px">Peki, bunların arkasındaki gerçekleri gerçekten biliyor muyuz?</textarea>
+  <button onclick="playDialogue()" style="padding:13px;background:#2878ee;color:white;border:0;border-radius:8px;width:100%;margin-top:12px">▶ Konuşmayı Başlat</button>
+  <button onclick="speechSynthesis.cancel()" style="padding:13px;margin-top:8px;width:100%">■ Durdur</button>
+  <p id="voiceStatus">Sesler yükleniyor...</p>
+</div>
+
+<script>
+function playDialogue(){
+  const first = document.getElementById('voice1').value;
+  const second = document.getElementById('voice2').value;
+  const status = document.getElementById('voiceStatus');
+  if(!('speechSynthesis' in window)){
+    status.textContent='Tarayıcın seslendirmeyi desteklemiyor.';
+    return;
+  }
+  speechSynthesis.cancel();
+  const voices = speechSynthesis.getVoices();
+  const tr = voices.filter(v=>v.lang.toLowerCase().startsWith('tr'));
+  if(!tr.length){
+    status.textContent='Türkçe ses bulunamadı. Telefonun Türkçe ses paketini kontrol et.';
+    return;
+  }
+  function speak(text,index){
+    return new Promise(resolve=>{
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang='tr-TR';
+      u.voice=tr[index % tr.length];
+      u.rate=0.92;
+      u.pitch=index===0?0.82:0.95;
+      u.onend=resolve;
+      u.onerror=resolve;
+      speechSynthesis.speak(u);
+    });
+  }
+  status.textContent='İki karakter konuşuyor...';
+  speak(first,0).then(()=>speak(second,1)).then(()=>{
+    status.textContent='Konuşma tamamlandı.';
+  });
+}
+if('speechSynthesis' in window){
+  speechSynthesis.onvoiceschanged=()=>{
+    document.getElementById('voiceStatus').textContent='Ses sistemi hazır.';
+  };
+}
+</script>
+
 body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
 header{padding:20px;background:#111c30;border-bottom:1px solid #29364b}
 header h1{margin:0;color:#69d5ff;font-size:23px}
