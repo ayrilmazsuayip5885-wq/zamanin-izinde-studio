@@ -3,73 +3,393 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zamanın İzinde Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Zamanın İzinde Studio PRO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#111a2c;border-bottom:1px solid #26334b}
-h1{margin:0;color:#70b7ff;font-size:24px}
-main{max-width:700px;margin:auto;padding:20px}
-.panel{background:#141d30;padding:20px;border-radius:15px;margin-bottom:18px}
-label{display:block;margin:15px 0 8px}
-input,textarea,select{width:100%;padding:13px;border:1px solid #34435e;border-radius:9px;background:#0b1323;color:white}
-textarea{min-height:110px}
-button{background:#287be8;color:white;border:0;padding:14px;border-radius:9px;font-weight:bold;width:100%;margin-top:15px}
-#preview{width:100%;aspect-ratio:9/16;background:#050912;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#8fa8ca;text-align:center}
-small{color:#9aacc8}
+body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#111c30;border-bottom:1px solid #29364b}
+header h1{margin:0;color:#69d5ff;font-size:23px}
+header p{color:#aab8cc;margin:7px 0 0;font-size:13px}
+main{max-width:900px;margin:auto;padding:15px}
+.card{background:#152238;border:1px solid #293b55;border-radius:15px;padding:16px;margin-bottom:15px}
+h2{font-size:17px;margin:0 0 13px}
+label{display:block;font-size:13px;color:#b9c8dc;margin:12px 0 6px}
+input,textarea,select{
+width:100%;padding:12px;border-radius:9px;
+background:#0c1728;color:white;border:1px solid #40516b;
+font-size:15px
+}
+textarea{min-height:105px;resize:vertical}
+button{border:0;border-radius:10px;padding:13px 15px;
+font-weight:bold;font-size:14px;cursor:pointer}
+.primary{background:#16a6df;color:#061522}
+.secondary{background:#30425e;color:white}
+.green{background:#16a36a;color:white}
+button:disabled{opacity:.5}
+.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.buttons button{flex:1}
+canvas{display:block;width:100%;max-width:360px;margin:auto;
+border-radius:12px;background:#101827}
+#status{color:#7edcff;font-size:13px;margin-top:10px}
+small{color:#9eacc0}
 </style>
 </head>
 <body>
 <header>
-<h1>🎬 Zamanın İzinde Studio</h1>
-<small>Ücretsiz video hazırlama merkezi</small>
+<h1>🎬 ZAMANIN İZİNDE STUDIO PRO</h1>
+<p>Mobil video üretim ve animasyon stüdyosu</p>
 </header>
+
 <main>
-<div class="panel">
-<h2>Yeni video oluştur</h2>
+<section class="card">
+<h2>🎨 1. Video Tasarımı</h2>
+<label>Video tarzı</label>
+<select id="style">
+<option value="cinema">Gerçekçi 2.5D Sinematik</option>
+<option value="documentary">Profesyonel Belgesel</option>
+<option value="modern">Modern Yapay Zekâ Animasyonu</option>
+</select>
+
 <label>Video başlığı</label>
-<input id="title" placeholder="Video başlığını yaz">
-<label>Video senaryosu</label>
-<textarea id="script" placeholder="Videoda anlatılacak metni yaz..."></textarea>
+<input id="title" value="Zamanın İzinde">
+
+<label>Video konusu ve senaryosu</label>
+<textarea id="script">Zamanın nasıl geçtiğini hiç düşündünüz mü?
+Dünya sürekli değişiyor ve her gün yeni bir hikâye yazılıyor.
+Gelecek, bugün attığımız adımlarla şekilleniyor.</textarea>
+
 <label>Video süresi</label>
 <select id="duration">
-<option>30 saniye</option>
+<option value="30">30 saniye</option>
 </select>
-<label>Video formatı</label>
-<select>
-<option>9:16 - TikTok / Shorts / Reels</option>
-</select>
-<button onclick="prepare()">Video projesini hazırla</button>
+
+<div class="buttons">
+<button class="primary" onclick="prepare()">✨ Videoyu Hazırla</button>
+<button class="secondary" onclick="example()">Örnek Senaryo</button>
 </div>
-<div class="panel">
-<h2>Video önizleme</h2>
-<div id="preview">Henüz video hazırlanmadı</div>
-<p id="status"><small>Senaryonu girerek başlayabilirsin.</small></p>
-<button onclick="downloadText()">Senaryoyu indir</button>
+</section>
+
+<section class="card">
+<h2>🎥 2. Video Önizleme</h2>
+<canvas id="screen" width="720" height="1280"></canvas>
+<div class="buttons">
+<button class="secondary" onclick="playPreview()">▶ Önizle</button>
+<button class="secondary" onclick="stopPreview()">■ Durdur</button>
 </div>
+<p id="status">Video hazırlanmaya hazır.</p>
+<small>Önizleme dikey 9:16 formatındadır.</small>
+</section>
+
+<section class="card">
+<h2>🎞️ 3. Video Dışa Aktarma</h2>
+<p style="font-size:13px;color:#b9c8dc">
+Hazırlanan animasyonu telefonuna video olarak kaydedebilirsin.
+Kayıt yaklaşık 30 saniye sürer.
+</p>
+<button id="export" class="green" style="width:100%" onclick="exportVideo()">
+⬇ Videoyu Oluştur ve İndir
+</button>
+<p id="progress">Henüz kayıt yapılmadı.</p>
+</section>
+
+<section class="card">
+<h2>💡 Stüdyo Hakkında</h2>
+<p style="font-size:13px;color:#b9c8dc;line-height:1.7">
+Bu stüdyo tarayıcı üzerinde çalışır. Animasyonlar cihazında oluşturulur.
+Video kaydı tarayıcının desteklediği WebM formatındadır.
+İnternet üzerinden yapay zekâ görsel veya ses üretimi bu sürümde bulunmaz.
+</p>
+</section>
 </main>
+
 <script>
+const canvas=document.getElementById("screen");
+const ctx=canvas.getContext("2d");
+const W=720,H=1280;
+
+let scenes=[];
+let playing=false;
+let recording=false;
+let startTime=0;
+let raf=0;
+let image=null;
+
 function prepare(){
-const title=document.getElementById('title').value;
-const script=document.getElementById('script').value;
-if(!title||!script){alert('Başlık ve senaryo yazmalısın.');return;}
-document.getElementById('preview').innerHTML=
-'<div><h2>'+escapeHTML(title)+'</h2><p>Video senaryosu hazır</p></div>';
-document.getElementById('status').textContent=
-'Proje hazırlandı. Video görüntüsü henüz üretilmedi.';
+ const title=document.getElementById("title").value.trim();
+ const script=document.getElementById("script").value.trim();
+
+ if(!title||!script){
+  alert("Başlık ve senaryo gir.");
+  return;
+ }
+
+ const lines=script.split(/\n+/).filter(x=>x.trim());
+ scenes=[
+  lines[0]||title,
+  lines[1]||lines[0]||title,
+  lines.slice(2).join(" ")||lines[1]||title
+ ];
+
+ drawScene(0,0);
+ document.getElementById("status").textContent=
+ "Video hazır! Önizleyebilir veya kaydedebilirsin.";
 }
-function escapeHTML(s){
-return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function background(t,style){
+ const colors={
+  cinema:["#07152e","#164e70","#09101f"],
+  documentary:["#243447","#526b78","#111b25"],
+  modern:["#30105c","#126a88","#080d25"]
+ };
+ const c=colors[style]||colors.cinema;
+ const g=ctx.createLinearGradient(0,0,W,H);
+ g.addColorStop(0,c[0]);
+ g.addColorStop(.55,c[1]);
+ g.addColorStop(1,c[2]);
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,W,H);
+
+ // Hareketli ışık parçacıkları
+ for(let i=0;i<35;i++){
+  const x=(i*197+Math.sin(t*.0005+i)*70)%W;
+  const y=(i*113+t*.025)%H;
+  ctx.beginPath();
+  ctx.arc(x,y,2+(i%3),0,Math.PI*2);
+  ctx.fillStyle="rgba(180,225,255,.23)";
+  ctx.fill();
+ }
+
+ // Ufuk ve derinlik katmanları
+ for(let j=0;j<4;j++){
+  ctx.beginPath();
+  ctx.moveTo(0,850+j*65);
+  for(let x=0;x<=W;x+=40){
+   ctx.lineTo(x,850+j*65+
+   Math.sin(x*.012+j+t*.0004)*35);
+  }
+  ctx.lineTo(W,H);
+  ctx.lineTo(0,H);
+  ctx.closePath();
+  ctx.fillStyle=`rgba(5,12,28,${.15+j*.1})`;
+  ctx.fill();
+ }
 }
-function downloadText(){
-const text='Başlık: '+document.getElementById('title').value+
-'\n\nSenaryo:\n'+document.getElementById('script').value;
-const a=document.createElement('a');
-a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
-a.download='video-senaryosu.txt';a.click();
-URL.revokeObjectURL(a.href);
+
+function wrapText(text,maxWidth){
+ const words=text.split(/\s+/);
+ const rows=[];
+ let line="";
+ for(const word of words){
+  const test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>maxWidth&&line){
+   rows.push(line);
+   line=word;
+  }else line=test;
+ }
+ if(line)rows.push(line);
+ return rows;
 }
+
+function drawScene(elapsed,totalElapsed){
+ const style=document.getElementById("style").value;
+ const title=document.getElementById("title").value||"Zamanın İzinde";
+ const sceneIndex=Math.min(2,Math.floor(elapsed/10));
+ const local=elapsed%10;
+ const text=scenes[sceneIndex]||title;
+
+ background(totalElapsed*1000,style);
+
+ // Ana görsel alanı
+ const pulse=1+Math.sin(totalElapsed*2)*.025;
+ ctx.save();
+ ctx.translate(W/2,530);
+ ctx.scale(pulse,pulse);
+
+ const glow=ctx.createRadialGradient(0,0,30,0,0,390);
+ glow.addColorStop(0,"rgba(83,202,255,.28)");
+ glow.addColorStop(1,"rgba(83,202,255,0)");
+ ctx.fillStyle=glow;
+ ctx.beginPath();
+ ctx.arc(0,0,390,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.strokeStyle="rgba(125,218,255,.45)";
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ ctx.arc(0,0,245+Math.sin(totalElapsed)*8,0,Math.PI*2);
+ ctx.stroke();
+ ctx.restore();
+
+ // Başlık
+ ctx.textAlign="center";
+ ctx.fillStyle="#ffffff";
+ ctx.shadowColor="#000";
+ ctx.shadowBlur=20;
+ ctx.font="bold 43px Arial";
+ ctx.fillText(title.substring(0,32),W/2,150);
+
+ // Sahne numarası
+ ctx.shadowBlur=0;
+ ctx.fillStyle="#75dcff";
+ ctx.font="bold 24px Arial";
+ ctx.fillText("SAHNE "+(sceneIndex+1)+" / 3",W/2,225);
+
+ // Senaryo altyazısı
+ ctx.fillStyle="#ffffff";
+ ctx.font="bold 37px Arial";
+ const rows=wrapText(text,590);
+ rows.slice(0,5).forEach((row,i)=>{
+  ctx.fillText(row,W/2,850+i*58);
+ });
+
+ // Alt marka
+ ctx.fillStyle="rgba(255,255,255,.8)";
+ ctx.font="24px Arial";
+ ctx.fillText("ZAMANIN İZİNDE",W/2,1170);
+
+ // İlerleme çizgisi
+ ctx.fillStyle="rgba(255,255,255,.25)";
+ ctx.fillRect(55,1210,610,8);
+ ctx.fillStyle="#51d3ff";
+ ctx.fillRect(55,1210,610*Math.min(1,totalElapsed/30),8);
+
+ ctx.fillStyle="#ffffff";
+ ctx.font="20px Arial";
+ ctx.fillText(Math.floor(totalElapsed)+" / 30 saniye",W/2,1250);
+}
+
+function animate(){
+ if(!playing)return;
+ const elapsed=(performance.now()-startTime)/1000;
+ if(elapsed>=30){
+  playing=false;
+  drawScene(29.99,30);
+  document.getElementById("status").textContent="Önizleme tamamlandı.";
+  return;
+ }
+ drawScene(elapsed,elapsed);
+ raf=requestAnimationFrame(animate);
+}
+
+function playPreview(){
+ if(!scenes.length)prepare();
+ if(!scenes.length)return;
+ cancelAnimationFrame(raf);
+ playing=true;
+ startTime=performance.now();
+ document.getElementById("status").textContent="Önizleme oynatılıyor...";
+ animate();
+}
+
+function stopPreview(){
+ playing=false;
+ cancelAnimationFrame(raf);
+ drawScene(0,0);
+ document.getElementById("status").textContent="Önizleme durduruldu.";
+}
+
+function example(){
+ document.getElementById("title").value="Geleceğin Dünyası";
+ document.getElementById("script").value=
+ "Dünya her geçen gün değişiyor.\n"+
+ "Teknoloji hayatımızı yeniden şekillendiriyor.\n"+
+ "Geleceği birlikte keşfedelim.";
+ prepare();
+}
+
+async function exportVideo(){
+ if(recording)return;
+ if(!scenes.length)prepare();
+ if(!scenes.length)return;
+
+ if(!canvas.captureStream||!window.MediaRecorder){
+  alert("Tarayıcın video kaydını desteklemiyor. Chrome ile tekrar dene.");
+  return;
+ }
+
+ const types=[
+  "video/webm;codecs=vp9",
+  "video/webm;codecs=vp8",
+  "video/webm"
+ ];
+ const mime=types.find(x=>MediaRecorder.isTypeSupported(x));
+ if(!mime){
+  alert("Bu tarayıcı desteklenen WebM kayıt biçimi sunmuyor.");
+  return;
+ }
+
+ recording=true;
+ playing=false;
+ cancelAnimationFrame(raf);
+
+ const button=document.getElementById("export");
+ button.disabled=true;
+ button.textContent="Video oluşturuluyor...";
+
+ const stream=canvas.captureStream(30);
+ let recorder;
+ try{
+  recorder=new MediaRecorder(stream,{
+   mimeType:mime,
+   videoBitsPerSecond:4000000
+  });
+ }catch(e){
+  recording=false;
+  button.disabled=false;
+  button.textContent="⬇ Videoyu Oluştur ve İndir";
+  stream.getTracks().forEach(t=>t.stop());
+  alert("Kayıt başlatılamadı: "+e.message);
+  return;
+ }
+
+ const chunks=[];
+ recorder.ondataavailable=e=>{
+  if(e.data&&e.data.size>0)chunks.push(e.data);
+ };
+
+ recorder.onerror=()=>{
+  document.getElementById("progress").textContent=
+  "Kayıt sırasında hata oluştu.";
+ };
+
+ recorder.onstop=()=>{
+  stream.getTracks().forEach(t=>t.stop());
+  const blob=new Blob(chunks,{type:mime});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="zamanin-izinde-video.webm";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+  recording=false;
+  button.disabled=false;
+  button.textContent="⬇ Videoyu Oluştur ve İndir";
+  document.getElementById("progress").textContent=
+  "Video hazır! Dosya WebM formatında indirildi.";
+ };
+
+ let start=performance.now();
+ recorder.start(250);
+
+ function recordFrame(){
+  if(!recording)return;
+  const elapsed=(performance.now()-start)/1000;
+  drawScene(Math.min(elapsed,29.99),Math.min(elapsed,30));
+  document.getElementById("progress").textContent=
+  "Video oluşturuluyor: "+Math.min(30,Math.floor(elapsed))+" / 30 saniye";
+  if(elapsed>=30){
+   recorder.stop();
+   return;
+  }
+  requestAnimationFrame(recordFrame);
+ }
+ recordFrame();
+}
+
+prepare();
 </script>
 </body>
 </html>
